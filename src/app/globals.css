@@ -1,26 +1,354 @@
 @import "tailwindcss";
 
+/* Dark Theme (Default) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #161616;
+  --card-foreground: #fafafa;
+  --popover: #161616;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #0a0a0a;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a3a3a3;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --destructive: #dc2626;
+  --destructive-foreground: #fafafa;
+  --border: #262626;
+  --input: #262626;
+  --ring: #525252;
+  --radius: 0.5rem;
+
+  /* Premium Gradient Variables */
+  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --gradient-success: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  --gradient-warning: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+/* Light Theme - Creamy & Warm */
+.light {
+  --background: #fefcf7;
+  --foreground: #2d3748;
+  --card: #faf8f3;
+  --card-foreground: #2d3748;
+  --popover: #fefcf7;
+  --popover-foreground: #2d3748;
+  --primary: #2d3748;
+  --primary-foreground: #faf8f3;
+  --secondary: #f7f5f0;
+  --secondary-foreground: #4a5568;
+  --muted: #f7f5f0;
+  --muted-foreground: #718096;
+  --accent: #f7f5f0;
+  --accent-foreground: #4a5568;
+  --destructive: #e53e3e;
+  --destructive-foreground: #fefcf7;
+  --border: #e2d6c7;
+  --input: #f9f6f1;
+  --ring: #a0aec0;
+  --radius: 0.5rem;
+
+  /* Light Theme Gradients - Slightly More Vibrant */
+  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --gradient-success: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  --gradient-warning: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-inter);
+  --radius: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar - Theme Adaptive */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #667eea, #764ba2);
+  border-radius: 3px;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d69e2e, #ed8936);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #764ba2, #667eea);
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ed8936, #d69e2e);
+}
+
+/* Selection - Theme Adaptive */
+::selection {
+  background: rgba(102, 126, 234, 0.3);
+  color: var(--foreground);
+}
+
+.light ::selection {
+  background: rgba(237, 137, 54, 0.25);
+  color: var(--foreground);
+}
+
+/* Premium Utility Classes */
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+.gradient-text-accent {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+.gradient-text-secondary {
+  background: var(--gradient-secondary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+/* Gradient Radial */
+.bg-gradient-radial {
+  background: radial-gradient(ellipse at center, var(--tw-gradient-stops));
+}
+
+/* Optimized Animations */
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Premium Card Styles - Theme Adaptive */
+.premium-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.04)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.light .premium-card {
+  background: linear-gradient(
+    145deg,
+    rgba(254, 252, 247, 0.95),
+    rgba(250, 248, 243, 0.9)
+  );
+  border: 1px solid rgba(226, 214, 199, 0.6);
+  box-shadow: 0 2px 8px rgba(139, 119, 96, 0.08);
+}
+
+.premium-card:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(102, 126, 234, 0.1),
+    rgba(118, 75, 162, 0.1)
+  );
+  border-color: rgba(102, 126, 234, 0.3);
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.light .premium-card:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(102, 126, 234, 0.12),
+    rgba(118, 75, 162, 0.12)
+  );
+  border-color: rgba(102, 126, 234, 0.3);
+  box-shadow: 0 12px 24px rgba(102, 126, 234, 0.15);
+}
+
+/* Gradient Overlays - Theme Adaptive */
+.gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(102, 126, 234, 0.08) 0%,
+    rgba(118, 75, 162, 0.08) 50%,
+    rgba(79, 172, 254, 0.08) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: inherit;
+}
+
+.light .gradient-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(102, 126, 234, 0.08) 0%,
+    rgba(118, 75, 162, 0.08) 50%,
+    rgba(79, 172, 254, 0.08) 100%
+  );
+}
+
+.gradient-overlay-accent {
+  background: linear-gradient(
+    135deg,
+    rgba(79, 172, 254, 0.1) 0%,
+    rgba(0, 242, 254, 0.1) 100%
+  );
+}
+
+.light .gradient-overlay-accent {
+  background: linear-gradient(
+    135deg,
+    rgba(79, 172, 254, 0.15) 0%,
+    rgba(0, 242, 254, 0.15) 100%
+  );
+}
+
+.gradient-overlay-secondary {
+  background: linear-gradient(
+    135deg,
+    rgba(240, 147, 251, 0.1) 0%,
+    rgba(245, 87, 108, 0.1) 100%
+  );
+}
+
+.light .gradient-overlay-secondary {
+  background: linear-gradient(
+    135deg,
+    rgba(240, 147, 251, 0.15) 0%,
+    rgba(245, 87, 108, 0.15) 100%
+  );
+}
+
+/* Avatar Theme Styles - Hydration Safe */
+.avatar-container {
+  background: linear-gradient(to bottom right, #1e293b, #374151, #4b5563);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.light .avatar-container {
+  background: linear-gradient(to bottom right, #fef3c7, #fef3c7, #fde68a);
+  border-color: rgba(217, 119, 6, 0.3);
+}
+
+.avatar-overlay {
+  background: linear-gradient(
+    to bottom right,
+    rgba(59, 130, 246, 0.2),
+    rgba(147, 51, 234, 0.2),
+    rgba(6, 182, 212, 0.2)
+  );
+}
+
+.light .avatar-overlay {
+  background: linear-gradient(
+    to bottom right,
+    rgba(217, 119, 6, 0.3),
+    rgba(245, 158, 11, 0.25),
+    rgba(251, 191, 36, 0.2)
+  );
+}
+
+.avatar-letter {
+  background: linear-gradient(to right, #ffffff, #dbeafe);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.light .avatar-letter {
+  background: linear-gradient(to right, #92400e, #ea580c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.avatar-ring {
+  --tw-ring-color: rgba(255, 255, 255, 0.2);
+}
+
+.light .avatar-ring {
+  --tw-ring-color: rgba(217, 119, 6, 0.4);
+}
+
+/* Hero Background Gradients - Hydration Safe */
+.hero-gradient-1,
+.hero-gradient-2,
+.hero-gradient-3 {
+  opacity: 1;
+}
+
+.light .hero-gradient-1,
+.light .hero-gradient-2,
+.light .hero-gradient-3 {
+  opacity: 0.6;
+}
+
+/* Performance optimizations */
+.transform-gpu {
+  transform: translateZ(0);
+  will-change: transform;
 }
